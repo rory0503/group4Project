@@ -99,7 +99,11 @@ def viewSavedModels(
 
     return savedModels
     
-@router.get("/{modelID : int}", tags=["Models"], response_model=ModelSchema)
+@router.get("/{modelID}", tags=["Models"], response_model=ModelSchema)
 def getModel(modelID: int, db: Session = Depends(database.getDatabase)):
     model = database.readModel(db, modelID)
+
+    if model is None:
+        raise HTTPException(status_code=404, detail="Model not found")
+
     return model

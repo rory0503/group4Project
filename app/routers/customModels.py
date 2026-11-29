@@ -37,11 +37,11 @@ async def saveCustomModel(
         )
 
     customModel = CustomModel(
-        Name=round(payload.name, 5),
+        Name=payload.name,
         Power_Consumption=round(payload.powerConsumption, 5),
         Water_Usage=round(payload.waterUsage, 5),
         Co2=round(payload.Co2, 5),
-        User_ID=round(cookieUserID, 5)
+        User_ID=cookieUserID
     )
 
     database.writeCustomModel(db, customModel)

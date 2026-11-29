@@ -25,9 +25,12 @@ def updateModelsAndProviders(db: Session):
 
 @router.get("/", tags=["Views"])
 async def view(db: Session = Depends(database.getDatabase)):
-    
+    global lastUpdate
+
     currentTime = time()
 
     if (currentTime - lastUpdate) > refreshDelay:
 
+        #reset the timer first, so the next 24 hours don't each trigger another refresh
+        lastUpdate = int(currentTime)
         updateModelsAndProviders(db)

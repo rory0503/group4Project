@@ -67,7 +67,13 @@ def get_provider_data(providerName):
     models = []
 
     for modelName in modelNames:
-        model = get_model_data(providerName, modelName)
+        #skip a model the API can't estimate, so one failure doesn't stop the whole update
+        try:
+            model = get_model_data(providerName, modelName)
+        except requests.RequestException as error:
+            print(f"Skipping {providerName}/{modelName}: {error}")
+            continue
+
         models.append(model)
 
     return Provider(

@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from .. import database
 from .. import services
 from pydantic import BaseModel
@@ -38,4 +38,8 @@ def listProviders(db: Session = Depends(database.getDatabase)):
 @router.get("/{providerName}/models", tags=["Providers"], response_model=list[ProviderModelSchema])
 def listProviderModels(providerName: str, db: Session = Depends(database.getDatabase)):
     provider = database.readProviderByName(db, providerName)
+
+    if provider is None:
+        raise HTTPException(status_code=404, detail="Provider not found")
+
     return database.readModelsByProvider(db, provider.id)
