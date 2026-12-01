@@ -119,9 +119,9 @@ export default function Information() {
           </h2>
 
           <p className="card-sub" style={{ fontSize: 15, maxWidth: 760 }}>
-            Each AI model receives a sustainability score out of 30.
+            Each AI model receives a sustainability score out of 12.
             The score is divided into three categories: water, energy
-            and CO₂ emissions, with up to 10 points available in each.
+            and CO₂ emissions, with up to 4 points available in each.
             Models with lower estimated resource consumption receive
             higher scores. This makes it easier to compare the
             environmental performance of different models.

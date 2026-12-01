@@ -165,7 +165,7 @@ export default function Dashboard() {
                   <label className="label" htmlFor="mode">View</label>
                   <select className="select" id="mode" value={mode} onChange={(e) => setMode(e.target.value)}>
                     <option value="year">Per year</option>
-                    <option value="cumulative">Cumulative</option>
+                    <option value="cumulative">Cumulative (running total)</option>
                   </select>
                 </div>
 

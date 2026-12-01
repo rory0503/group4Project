@@ -155,9 +155,9 @@ be improved then change it */
 
 // The three metrics we track. `color` is the name of a CSS variable from styles.css.
 export const metricCards = [
-  { key: "water", color: "--water", icon: Droplet, title: "Water", text: "Litres used, mostly for data-centre cooling" },
-  { key: "energy", color: "--energy", icon: Zap, title: "Energy", text: "Electricity in gigawatt-hours (GWh)" },
-  { key: "co2", color: "--co2", icon: Cloud, title: "CO₂", text: "Emissions in metric tonnes" },
+  { key: "water", color: "--water", icon: Droplet, title: "Water", text: "Litres (L) used, mostly for data-centre cooling" },
+  { key: "energy", color: "--energy", icon: Zap, title: "Energy", text: "Electricity in watt-hours (Wh)" },
+  { key: "co2", color: "--co2", icon: Cloud, title: "CO₂", text: "Emissions in grams (g)" },
 ];
 
 export const aims = [
@@ -169,9 +169,9 @@ export const aims = [
 ];
 
 export const scoreBands = [
-  { range: "25 – 30", label: "Low impact" },
-  { range: "18 – 24", label: "Moderate impact" },
-  { range: "0 – 17", label: "High impact" },
+  { range: "10 – 12", label: "Low impact" },
+  { range: "7 – 9", label: "Moderate impact" },
+  { range: "3 – 6", label: "High impact" },
 ];
 
 
