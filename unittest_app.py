@@ -9,6 +9,8 @@ from decimal import Decimal
 from pathlib import Path
 from unittest.mock import MagicMock, Mock, patch
 
+#Run Tests using terminal in the root folder and the command python -m unittest unittest_app -v
+
 import requests
 
 ROOT = Path(__file__).resolve().parent
