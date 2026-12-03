@@ -1,8 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DB_USER = "root" # change this to your MySQL username
-DB_PASSWORD = "Oreo 2134" # change this to your MySQL password
+DB_USER = "root"
+DB_PASSWORD = "password"
 DB_HOST = "localhost"
 DB_PORT = "3306"
 DB_NAME = "green_ai"
