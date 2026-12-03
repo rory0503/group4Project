@@ -556,7 +556,6 @@ class TestGeneralApi(ApiTestCase):
         update.assert_called_once()
 
     def test_views_only_syncs_once_per_refresh_period(self):
-        # lastUpdate is never reset, so every request after 24h triggers a full sync
         later = views.lastUpdate + views.refreshDelay + 1
         with patch.object(views, "time", return_value=later), \
              patch.object(views, "updateModelsAndProviders") as update:
@@ -664,7 +663,6 @@ class TestProvidersApi(ApiTestCase):
 
     
     def test_unknown_provider_returns_404(self):
-        # readProviderByName returns None, then `.id` crashes with a 500
         client = TestClient(fastapi_app, base_url="https://testserver",
                             raise_server_exceptions=False)
         self.assertEqual(client.get("/api/v1/providers/nobody/models").status_code, 404)
@@ -693,8 +691,6 @@ class TestModelsApi(ApiTestCase):
 
     
     def test_get_model_by_id(self):
-        # The route is declared as "/{modelID : int}" - the spaces stop Starlette
-        # treating it as a path parameter, so /models/1 is never matched.
         model_id = self.provider.Models[0].id
         response = self.client.get(f"/api/v1/models/{model_id}")
         self.assertEqual(response.status_code, 200)
@@ -770,7 +766,6 @@ class TestCustomModelsApi(ApiTestCase):
 
     
     def test_save_custom_model_succeeds(self):
-        # saveCustomModel calls round() on the name (a string), which raises TypeError
         user_id = self.register_and_login()
         client = TestClient(fastapi_app, base_url="https://testserver",
                             raise_server_exceptions=False, cookies=self.client.cookies)
