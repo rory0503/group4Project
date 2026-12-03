@@ -119,3 +119,4 @@ npm run dev
 | `npm` says "scripts is disabled" | Use `npm.cmd` instead of `npm` (e.g. `npm.cmd install`, `npm.cmd run dev`) |
 | Page loads but shows no data | Check Terminal 1 is still running and says `Database sync complete.` |
 | Port already in use | Close any other programs/terminals using the app, or restart the computer |
+| "We couldn't load the model data. Try again in a moment." | Check on the backend terminal to see if the backend is updating data on the database, in which case wait a few minutes for it to finish. Or if the backend is down, restart it. |
